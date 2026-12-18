@@ -5619,5 +5619,110 @@
 "hi": "रोबोट जाँच पास नहीं हुई; बॉक्स के पुष्टि होने तक रुकें और फिर कोशिश करें।",
 "zh": "人机验证未通过；请等待方框确认后重试。",
 "ko": "로봇 확인을 통과하지 못했습니다. 상자가 확인될 때까지 기다린 뒤 다시 시도하세요."
+},
+"Şifre belirle (en az 8 karakter, harf + rakam)": {
+"en": "Choose a password (min. 8 characters, letters + numbers)",
+"fr": "Choisissez un mot de passe (8 caractères min., lettres + chiffres)",
+"hi": "पासवर्ड चुनें (कम से कम 8 अक्षर, अक्षर + अंक)",
+"zh": "设置密码（至少8位，含字母和数字）",
+"ko": "비밀번호 설정 (8자 이상, 문자 + 숫자)"
+},
+"Yeni şifre (en az 8 karakter, harf + rakam)": {
+"en": "New password (min. 8 characters, letters + numbers)",
+"fr": "Nouveau mot de passe (8 caractères min., lettres + chiffres)",
+"hi": "नया पासवर्ड (कम से कम 8 अक्षर, अक्षर + अंक)",
+"zh": "新密码（至少8位，含字母和数字）",
+"ko": "새 비밀번호 (8자 이상, 문자 + 숫자)"
+},
+"Şifre en az 8 karakter olmalı ve harf ile rakam içermeli": {
+"en": "Password must be at least 8 characters and contain letters and numbers",
+"fr": "Le mot de passe doit contenir au moins 8 caractères, avec des lettres et des chiffres",
+"hi": "पासवर्ड कम से कम 8 अक्षरों का हो और उसमें अक्षर व अंक दोनों हों",
+"zh": "密码至少8位，且须包含字母和数字",
+"ko": "비밀번호는 8자 이상이며 문자와 숫자를 포함해야 합니다"
+},
+"Şifreni yaz": {
+"en": "Enter your password",
+"fr": "Saisissez votre mot de passe",
+"hi": "अपना पासवर्ड लिखें",
+"zh": "请输入密码",
+"ko": "비밀번호를 입력하세요"
+},
+"Devam etmek için Aydınlatma Metni'ni okuduğunu işaretle": {
+"en": "To continue, tick that you have read the Privacy Notice",
+"fr": "Pour continuer, cochez que vous avez lu l'avis de confidentialité",
+"hi": "आगे बढ़ने के लिए पुष्टि करें कि आपने गोपनीयता सूचना पढ़ ली है",
+"zh": "请勾选已阅读隐私声明后继续",
+"ko": "계속하려면 개인정보 고지를 읽었다고 체크하세요"
+},
+"Aydınlatma Metni'ni okudum, kişisel verilerimin işlenmesi hakkında bilgilendirildim.": {
+"en": "I have read the Privacy Notice and been informed about how my personal data is processed.",
+"fr": "J'ai lu l'avis de confidentialité et j'ai été informé(e) du traitement de mes données personnelles.",
+"hi": "मैंने गोपनीयता सूचना पढ़ ली है और मुझे अपने व्यक्तिगत डेटा के प्रसंस्करण के बारे में जानकारी मिल गई है।",
+"zh": "我已阅读隐私声明，并已了解我的个人数据将如何被处理。",
+"ko": "개인정보 고지를 읽었으며 내 개인정보 처리 방식에 대해 안내받았습니다."
+},
+"KVKK Aydınlatma Metni ve Gizlilik Politikası": {
+"en": "Privacy Notice (KVKK) & Privacy Policy",
+"fr": "Avis de confidentialité (KVKK) et politique de confidentialité",
+"hi": "गोपनीयता सूचना (KVKK) और गोपनीयता नीति",
+"zh": "隐私声明（KVKK）与隐私政策",
+"ko": "개인정보 고지(KVKK) 및 개인정보 처리방침"
+},
+"KVKK Aydınlatma Metni · Gizlilik ve Çerez Politikası": {
+"en": "Privacy Notice (KVKK) · Privacy & Cookie Policy",
+"fr": "Avis de confidentialité (KVKK) · Confidentialité et cookies",
+"hi": "गोपनीयता सूचना (KVKK) · गोपनीयता और कुकी नीति",
+"zh": "隐私声明（KVKK）· 隐私与Cookie政策",
+"ko": "개인정보 고지(KVKK) · 개인정보 및 쿠키 정책"
+},
+"HESABI SİL": {
+"en": "DELETE ACCOUNT",
+"fr": "SUPPRIMER LE COMPTE",
+"hi": "खाता हटाएँ",
+"zh": "删除账户",
+"ko": "계정 삭제"
+},
+"Hesabın ve sunucudaki tüm verilerin (alarmlar, izleme listesi, çizimler, bildirim ve Telegram bağlantıları) kalıcı olarak silinir. Geri alınamaz.": {
+"en": "Your account and all your data on the server (alerts, watchlist, drawings, notification and Telegram links) are permanently deleted. This cannot be undone.",
+"fr": "Votre compte et toutes vos données sur le serveur (alertes, liste de suivi, dessins, notifications et liaison Telegram) sont définitivement supprimés. Action irréversible.",
+"hi": "आपका खाता और सर्वर पर आपका सारा डेटा (अलर्ट, वॉचलिस्ट, ड्रॉइंग, सूचना और Telegram कनेक्शन) स्थायी रूप से हट जाएगा। इसे वापस नहीं लिया जा सकता।",
+"zh": "您的账户及服务器上的所有数据（提醒、自选列表、绘图、通知和 Telegram 连接）将被永久删除，无法恢复。",
+"ko": "계정과 서버의 모든 데이터(알림, 관심목록, 그림, 알림 및 텔레그램 연결)가 영구 삭제됩니다. 되돌릴 수 없습니다."
+},
+"Hesabımı kalıcı olarak sil": {
+"en": "Permanently delete my account",
+"fr": "Supprimer définitivement mon compte",
+"hi": "मेरा खाता स्थायी रूप से हटाएँ",
+"zh": "永久删除我的账户",
+"ko": "내 계정 영구 삭제"
+},
+"Hesabın ve tüm verilerin kalıcı olarak silinecek. Onaylamak için büyük harflerle SİL yaz:": {
+"en": "Your account and all your data will be permanently deleted. To confirm, type SİL in capital letters:",
+"fr": "Votre compte et toutes vos données seront définitivement supprimés. Pour confirmer, tapez SİL en majuscules :",
+"hi": "आपका खाता और सारा डेटा स्थायी रूप से हट जाएगा। पुष्टि के लिए बड़े अक्षरों में SİL लिखें:",
+"zh": "您的账户及所有数据将被永久删除。确认请输入大写 SİL：",
+"ko": "계정과 모든 데이터가 영구 삭제됩니다. 확인하려면 대문자로 SİL을 입력하세요:"
+},
+"Onay metni eşleşmedi, hesap silinmedi": {
+"en": "Confirmation text didn't match; account not deleted",
+"fr": "Le texte de confirmation ne correspond pas ; compte non supprimé",
+"hi": "पुष्टि पाठ मेल नहीं खाया; खाता नहीं हटाया गया",
+"zh": "确认文字不匹配，账户未删除",
+"ko": "확인 문구가 일치하지 않아 계정이 삭제되지 않았습니다"
+},
+"Hesabın ve verilerin silindi": {
+"en": "Your account and data have been deleted",
+"fr": "Votre compte et vos données ont été supprimés",
+"hi": "आपका खाता और डेटा हटा दिया गया",
+"zh": "您的账户和数据已删除",
+"ko": "계정과 데이터가 삭제되었습니다"
+},
+"adresine onay maili gönderildi. Maildeki bağlantıya tıklayınca hesabın açılır, sonra buradan e-posta ve şifrenle giriş yapabilirsin. (Gelmezse spam klasörüne bak.)": {
+"en": "— a confirmation email was sent. Click the link in it to activate your account, then sign in here with your email and password. (Check spam if it doesn't arrive.)",
+"fr": "— un e-mail de confirmation a été envoyé. Cliquez sur le lien pour activer votre compte, puis connectez-vous ici avec votre e-mail et votre mot de passe. (Vérifiez les spams.)",
+"hi": "— पर पुष्टि ईमेल भेजा गया। खाता सक्रिय करने के लिए ईमेल में दिए लिंक पर क्लिक करें, फिर यहाँ ईमेल और पासवर्ड से लॉग इन करें। (न मिले तो स्पैम देखें।)",
+"zh": "— 已发送确认邮件。点击邮件中的链接激活账户，然后在此用邮箱和密码登录。（未收到请查看垃圾邮件。）",
+"ko": "— 주소로 확인 메일을 보냈습니다. 메일의 링크를 누르면 계정이 활성화되며, 이후 여기에서 이메일과 비밀번호로 로그인하세요. (스팸함도 확인하세요.)"
 }
 }

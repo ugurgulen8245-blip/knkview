@@ -18,11 +18,11 @@
     },
     {
      "key": "Content-Security-Policy",
-     "value": "default-src 'self'; script-src 'self' https://esm.sh https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://inaizgsiavqiadggeszx.supabase.co wss://inaizgsiavqiadggeszx.supabase.co https://data-api.binance.vision https://api.binance.com wss://stream.binance.com:9443 wss://data-stream.binance.vision https://esm.sh https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+     "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://inaizgsiavqiadggeszx.supabase.co wss://inaizgsiavqiadggeszx.supabase.co https://data-api.binance.vision https://api.binance.com wss://stream.binance.com:9443 wss://data-stream.binance.vision https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
     },
     {
      "key": "Strict-Transport-Security",
-     "value": "max-age=63072000; includeSubDomains"
+     "value": "max-age=63072000; includeSubDomains; preload"
     },
     {
      "key": "X-Frame-Options",
@@ -35,8 +35,48 @@
     {
      "key": "Cross-Origin-Opener-Policy",
      "value": "same-origin"
+    },
+    {
+     "key": "Cross-Origin-Resource-Policy",
+     "value": "same-origin"
+    },
+    {
+     "key": "X-Permitted-Cross-Domain-Policies",
+     "value": "none"
     }
    ]
+  },
+  {
+   "source": "/api/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  },
+  {
+   "source": "/(fonts|lib)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/gizlilik",
+   "destination": "/gizlilik.html"
+  },
+  {
+   "source": "/kvkk",
+   "destination": "/gizlilik.html"
+  },
+  {
+   "source": "/privacy",
+   "destination": "/gizlilik.html"
   }
  ]
 }

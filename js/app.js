@@ -13,6 +13,7 @@ import { openRadar } from './radar.js';
 import { openRisk } from './risk.js';
 import { openJournal, recordTrade } from './journal.js';
 import { openSmart, startSmart } from './smart.js';
+const pwOk = (pw) => typeof pw === 'string' && pw.length >= 8 && /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(pw) && /\d/.test(pw);
 const GORDER = ['KRİPTO', 'ALTIN & GÜMÜŞ (TL)', 'ENDEKSLER & EMTİA', 'BORSA İSTANBUL', 'ABD HİSSELERİ', 'ÇİN (ŞANGAY)', 'GLOBAL', 'YÜKLENEN VERİLER'];
 
 const TYPES = { candle: 'Mum', heikin: 'Heikin', line: 'Çizgi', area: 'Alan' };
@@ -590,20 +591,33 @@ class App {
         <div id="accTg"><p class="note small" style="margin-top:0">Kontrol ediliyor…</p></div>
         <div class="msub">ŞİFRE BELİRLE / DEĞİŞTİR</div>
         <p class="note small" style="margin-top:0">Diğer cihazlarda (ör. iPhone ana ekran uygulaması) e-posta beklemeden şifreyle girebilmek için.</p>
-        <input class="field" id="accNewPw" type="password" placeholder="Yeni şifre (en az 6 karakter)" autocomplete="new-password">
+        <input class="field" id="accNewPw" type="password" placeholder="Yeni şifre (en az 8 karakter, harf + rakam)" autocomplete="new-password">
         <button class="pbtn ghost" id="accSetPw">Şifreyi kaydet</button>
-        <button class="pbtn ghost" id="accOut">Çıkış yap</button>`;
+        <button class="pbtn ghost" id="accOut">Çıkış yap</button>
+        <div class="msub">HESABI SİL</div>
+        <p class="note small" style="margin-top:0">Hesabın ve sunucudaki tüm verilerin (alarmlar, izleme listesi, çizimler, bildirim ve Telegram bağlantıları) kalıcı olarak silinir. Geri alınamaz.</p>
+        <button class="pbtn ghost" id="accDel" style="color:var(--dn,#e5484d)">Hesabımı kalıcı olarak sil</button>
+        <p class="note small" style="margin-top:10px"><a href="/gizlilik" target="_blank" rel="noopener">KVKK Aydınlatma Metni ve Gizlilik Politikası</a></p>`;
       $('#accPush').onclick = () => this.enableNotifs();
       this.renderTg();
-      $('#accSetPw').onclick = async () => { const pw = $('#accNewPw').value; if (pw.length < 6) return toast('Şifre en az 6 karakter olmalı', 'bad'); try { await this.cloud.setPassword(pw); $('#accNewPw').value = ''; toast('✓ Şifre kaydedildi. Artık her cihazda e-posta + şifreyle girebilirsin.', 'ok'); } catch (e) { toast('Şifre kaydedilemedi: ' + (e.message || e), 'bad'); } };
+      $('#accSetPw').onclick = async () => { const pw = $('#accNewPw').value; if (!pwOk(pw)) return toast('Şifre en az 8 karakter olmalı ve harf ile rakam içermeli', 'bad'); try { await this.cloud.setPassword(pw); $('#accNewPw').value = ''; toast('✓ Şifre kaydedildi. Artık her cihazda e-posta + şifreyle girebilirsin.', 'ok'); } catch (e) { toast('Şifre kaydedilemedi: ' + (e.message || e), 'bad'); } };
       $('#accOut').onclick = async () => { await this.cloud.logout(); $('#accModal').classList.remove('show'); };
+      $('#accDel').onclick = async () => {
+        const I = await import('./i18n.js'); const t = prompt(I.t('Hesabın ve tüm verilerin kalıcı olarak silinecek. Onaylamak için büyük harflerle SİL yaz:'));
+        if (t == null) return;
+        if (t.trim().toLocaleUpperCase('tr-TR') !== 'SİL') return toast('Onay metni eşleşmedi, hesap silinmedi', 'bad');
+        $('#accDel').disabled = true;
+        try { await this.cloud.deleteAccount(); $('#accModal').classList.remove('show'); this.renderAccount(); toast('Hesabın ve verilerin silindi', 'ok'); }
+        catch (e) { $('#accDel').disabled = false; toast('Silinemedi: ' + (e.message || e), 'bad'); }
+      };
     } else {
       const mode = this.accMode || 'login';
       box.innerHTML = `<h3>${mode === 'signup' ? 'Kayıt ol' : mode === 'link' ? 'Bağlantıyla giriş' : 'Giriş yap'} <button data-close>×</button></h3>
         <div class="seg ${mode === 'link' ? 'two' : 'two'}" style="margin:0 0 10px"><button data-am="login" class="${mode === 'login' ? 'on' : ''}">Giriş yap</button><button data-am="signup" class="${mode === 'signup' ? 'on' : ''}">Kayıt ol</button></div>
         <p class="note">Giriş yapınca çizimler, izleme listesi, portföy ve demo hesap tüm cihazlarında ortak olur; alarmlar site kapalıyken de bildirim gönderir.</p>
         <input class="field" id="accEmail" type="email" placeholder="ornek@gmail.com" autocomplete="email" value="${esc(this.accEmail || '')}">
-        ${mode !== 'link' ? `<input class="field" id="accPw" type="password" placeholder="${mode === 'signup' ? 'Şifre belirle (en az 6 karakter)' : 'Şifre'}" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}">` : ''}
+        ${mode !== 'link' ? `<input class="field" id="accPw" type="password" placeholder="${mode === 'signup' ? 'Şifre belirle (en az 8 karakter, harf + rakam)' : 'Şifre'}" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}">` : ''}
+        ${mode === 'signup' ? `<label class="note small kvkk" style="display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;cursor:pointer"><input type="checkbox" id="accKvkk" style="margin-top:3px;flex:none"><span><span>Aydınlatma Metni'ni okudum, kişisel verilerimin işlenmesi hakkında bilgilendirildim.</span> <a href="/gizlilik" target="_blank" rel="noopener">KVKK Aydınlatma Metni ve Gizlilik Politikası</a></span></label>` : ''}
         <div id="accCaptcha" style="margin:8px 0 2px;min-height:65px"></div>
         <button class="pbtn" id="accGo">${mode === 'signup' ? 'Kayıt ol' : mode === 'link' ? 'Giriş bağlantısı gönder' : 'Giriş yap'}</button>
         <p class="note small" id="accMsg"></p>
@@ -613,13 +627,19 @@ class App {
       $('#accGo').onclick = async () => {
         const em = $('#accEmail').value.trim(), pw = $('#accPw') ? $('#accPw').value : '';
         if (!/^\S+@\S+\.\S+$/.test(em)) return toast('Geçerli bir e-posta yaz', 'bad');
-        if (mode !== 'link' && pw.length < 6) return toast('Şifre en az 6 karakter olmalı', 'bad');
+        if (mode === 'signup' && !pwOk(pw)) return toast('Şifre en az 8 karakter olmalı ve harf ile rakam içermeli', 'bad');
+        if (mode === 'login' && !pw) return toast('Şifreni yaz', 'bad');
+        if (mode === 'signup' && !$('#accKvkk').checked) return toast('Devam etmek için Aydınlatma Metni\'ni okuduğunu işaretle', 'bad');
         const cap = captchaToken();
         if (CAPTCHA_ON && !cap) return toast('Lütfen "robot değilim" doğrulamasının bitmesini bekle', 'bad');
         $('#accGo').disabled = true;
         try {
           if (mode === 'login') { await this.cloud.loginPassword(em, pw, cap); $('#accModal').classList.remove('show'); toast('✓ Giriş yapıldı', 'ok'); }
-          else if (mode === 'signup') { await this.cloud.signUp(em, pw, cap); $('#accModal').classList.remove('show'); toast('✓ Hesabın oluşturuldu', 'ok'); }
+          else if (mode === 'signup') {
+            const r = await this.cloud.signUp(em, pw, cap);
+            if (r && r.confirm) { $('#accMsg').innerHTML = `✉️ <b>${esc(em)}</b> <span>adresine onay maili gönderildi. Maildeki bağlantıya tıklayınca hesabın açılır, sonra buradan e-posta ve şifrenle giriş yapabilirsin. (Gelmezse spam klasörüne bak.)</span>`; $('#accGo').disabled = false; resetCaptcha(); }
+            else { $('#accModal').classList.remove('show'); toast('✓ Hesabın oluşturuldu', 'ok'); }
+          }
           else { await this.cloud.login(em, cap); $('#accMsg').innerHTML = `✉️ <b>${esc(em)}</b> adresine bağlantı gönderildi. Maildeki bağlantıya tıkla. (Gelmezse spam klasörüne bak.)`; }
         } catch (e) {
           const m = String(e.message || e);

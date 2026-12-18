@@ -1,5 +1,5 @@
 // Kural tabanlı analist: teknik + performans/temel + haberler ve haber sonrası gerçek fiyat tepkisi
-import { $, fP, fPct, esc, toast, modal, ago, nf } from './util.js';
+import { $, fP, fPct, esc, safeUrl, toast, modal, ago, nf } from './util.js';
 import { symDef, getJSON, net } from './data.js';
 import { series } from './tools.js';
 import { metrics, flowFlags } from '/lib/metrics.mjs';
@@ -138,7 +138,7 @@ function render(body, sd, d, b, bd, news) {
     <p class="anp">${md(w52)}</p>
     <p class="anp dim small">Temel veriler (F/K, PD/DD, bilanço) ücretsiz kaynaklarda güvenilir şekilde bulunamadığı için bu analize dahil edilmedi; performans ve 52 haftalık konum kullanıldı.</p>
     <h5 class="anh">📰 Haberler ve etkisi</h5><p class="anp">${md(newsT)}</p>
-    <div class="newsl">${N.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener"><span class="pill ${x.s > 0 ? 'b' : x.s < 0 ? 's' : 'n'}">${x.s > 0 ? 'Olumlu' : x.s < 0 ? 'Olumsuz' : 'Nötr'}</span><span class="nt">${esc(x.title)}<small>${esc(x.src || '')} · ${ago(x.t)}</small></span>${x.re ? `<span class="nr ${x.re.rNow >= 0 ? 'up' : 'dn'}" title="Haberden bu yana fiyat değişimi">${fPct(x.re.rNow, 1)}</span>` : ''}</a>`).join('') || '<div class="empty">Haber yok</div>'}</div>
+    <div class="newsl">${N.map((x) => `<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener"><span class="pill ${x.s > 0 ? 'b' : x.s < 0 ? 's' : 'n'}">${x.s > 0 ? 'Olumlu' : x.s < 0 ? 'Olumsuz' : 'Nötr'}</span><span class="nt">${esc(x.title)}<small>${esc(x.src || '')} · ${ago(x.t)}</small></span>${x.re ? `<span class="nr ${x.re.rNow >= 0 ? 'up' : 'dn'}" title="Haberden bu yana fiyat değişimi">${fPct(x.re.rNow, 1)}</span>` : ''}</a>`).join('') || '<div class="empty">Haber yok</div>'}</div>
     <div class="disc">Bu yorum, göstergelerden ve haber başlıklarındaki kelimelerden kurallarla otomatik üretilir; yapay zekâ değildir. Haberlerin olumlu/olumsuz etiketi başlık kelimelerine dayanır ve yanılabilir. Haberin yanındaki yüzde, haberden bu yana gerçekleşen fiyat değişimidir; değişimin nedeni o haber olmayabilir. Yatırım tavsiyesi değildir.</div>`;
   const r1 = (x) => (Number.isFinite(x) ? Math.round(x * 100) / 100 : null);
   aiCtx = { sym: sd.s, name: sd.n || '', facts: {

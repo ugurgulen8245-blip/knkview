@@ -9,7 +9,7 @@ export class Cloud {
   constructor(app) {
     this.app = app; this.user = null; this.ready = false; this.pushT = null; this.applying = false;
     this.sb = null;
-    import('https://esm.sh/@supabase/supabase-js@2.49.1').then(({ createClient }) => {
+    import('/lib/supabase.mjs').then(({ createClient }) => {
       this.sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
       this.bindAuth(); this.app.renderAccount();
     }).catch((e) => { console.warn('Hesap servisi yüklenemedi', e); });
@@ -35,7 +35,20 @@ export class Cloud {
   async signUp(email, password, captchaToken) {
     const { data, error } = await this.sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/', captchaToken } });
     if (error) throw error;
-    if (!data.session) throw new Error(data.user && data.user.identities && !data.user.identities.length ? 'Bu e-posta zaten kayıtlı. "Giriş yap"ı kullan; şifren yoksa giriş yaptığın cihazdan Hesabım → Şifre belirle.' : 'Kayıt alındı, e-postanı onaylaman gerekiyor.');
+    if (!data.session) {
+      if (data.user && data.user.identities && !data.user.identities.length) throw new Error('Bu e-posta zaten kayıtlı. "Giriş yap"ı kullan; şifren yoksa giriş yaptığın cihazdan Hesabım → Şifre belirle.');
+      return { confirm: true };
+    }
+    return { confirm: false };
+  }
+  async deleteAccount() {
+    const { data: s } = await this.sb.auth.getSession();
+    if (!s.session) throw new Error('Giriş gerekli');
+    const r = await fetch(SB_URL + '/functions/v1/account', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + s.session.access_token }, body: JSON.stringify({ action: 'delete', confirm: 'SİL' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Silinemedi');
+    try { await this.sb.auth.signOut({ scope: 'local' }); } catch (_) {}
+    this.user = null;
   }
   async fn(action) {
     const { data: s } = await this.sb.auth.getSession();

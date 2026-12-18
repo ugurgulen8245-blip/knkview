@@ -1,5 +1,5 @@
 // Ekonomik takvim + KAP bildirimleri
-import { $, esc, toast, modal, ago } from './util.js';
+import { $, esc, safeUrl, toast, modal, ago } from './util.js';
 import { getLang } from './i18n.js';
 import { SYMS, getJSON, net } from './data.js';
 
@@ -74,7 +74,7 @@ function renderList() {
   if (!D) { box.innerHTML = '<div class="empty" style="padding:24px">Yükleniyor…</div>'; return; }
   if (k === 'news') {
     if (!D.items.length) { box.innerHTML = '<div class="empty" style="padding:20px">Haber yok</div>'; return; }
-    box.innerHTML = '<div class="newsl">' + D.items.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener"><span class="nt">${esc(x.title)}<small>${esc(x.src || '')} · ${ago(x.t)}</small></span></a>`).join('') + '</div><p class="note small">Haberler seçtiğin dile ve bulunduğun ülkeye göre Google Haberler\'den gelir; başlıklara dokununca kaynağında açılır.</p>';
+    box.innerHTML = '<div class="newsl">' + D.items.map((x) => `<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener"><span class="nt">${esc(x.title)}<small>${esc(x.src || '')} · ${ago(x.t)}</small></span></a>`).join('') + '</div><p class="note small">Haberler seçtiğin dile ve bulunduğun ülkeye göre Google Haberler\'den gelir; başlıklara dokununca kaynağında açılır.</p>';
     return;
   }
   if (k === 'cal') {
@@ -98,7 +98,7 @@ function renderList() {
     if (q) items = items.filter((x) => x.codes.some((c) => c.includes(q)) || x.co.toLocaleUpperCase('tr-TR').includes(q) || x.subj.toLocaleUpperCase('tr-TR').includes(q));
     if (!items.length) { box.innerHTML = `<div class="empty" style="padding:20px">${st.kapMode === 'mine' ? `Son 3 günde izleme listendeki ${mine.size} BIST hissesi için bildirim yok. "Tüm şirketler"e bak ya da Piyasalar'dan hisse ekle.` : 'Bildirim bulunamadı.'}</div>`; return; }
     box.innerHTML = items.slice(0, 150).map((x) => `<div class="kapr"><div class="kh"><span>${x.codes.map((c) => `<button class="kc${mine.has(c) ? ' mine' : ''}" data-go="${esc(c)}">${esc(c)}</button>`).join('')}</span><span class="tx3 small">${ago(x.t)} · ${hm(x.t)}</span></div>
-      <a href="${esc(x.url)}" target="_blank" rel="noopener" class="kb"><b>${esc(x.subj)}</b>${x.fix ? ' <span class="tag">düzeltme</span>' : ''}${x.late ? ' <span class="tag">gecikmeli</span>' : ''}<span class="tag">${esc(KAPCLS[x.cls] || x.cls)}</span>
+      <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener" class="kb"><b>${esc(x.subj)}</b>${x.fix ? ' <span class="tag">düzeltme</span>' : ''}${x.late ? ' <span class="tag">gecikmeli</span>' : ''}<span class="tag">${esc(KAPCLS[x.cls] || x.cls)}</span>
       ${x.sum ? `<div class="small">${esc(x.sum)}</div>` : ''}<div class="tx3 small">${esc(x.co)} · KAP'ta aç ↗</div></a></div>`).join('')
       + '<p class="note small">Kaynak: Kamuyu Aydınlatma Platformu (kap.org.tr). Hisse koduna dokununca grafiği açılır.</p>';
   }

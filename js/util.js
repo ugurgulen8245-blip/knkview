@@ -18,6 +18,7 @@ export const fUSD = (v) => (v < 0 ? '-' : '') + '$' + nf(2).format(Math.abs(v));
 export const fPct = (v, d = 2) => { if (v == null || !isFinite(v)) return '—'; const r = Math.abs(v) < 0.5 * 10 ** -d ? 0 : v; return (r >= 0 ? '+' : '') + nf(d).format(r) + '%'; };
 export const pad = (n) => String(n).padStart(2, '0');
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '#');
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }

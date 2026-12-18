@@ -298,6 +298,14 @@ export async function shareChart() {
 export async function applyShared(hash) {
   try {
     const P = JSON.parse(b64d(hash.slice(3)));
+    // paylaşılan linkteki verileri doğrula (dışarıdan gelen veri)
+    const SYM = /^[A-Za-z0-9.=^\-]{1,24}$/, str = (v, n) => (typeof v === 'string' ? v.replace(/[<>]/g, '').slice(0, n) : '');
+    if (!P || typeof P !== 'object' || !SYM.test(String(P.s || ''))) throw new Error('geçersiz link');
+    if (P.sd) {
+      const ok = P.sd && SYM.test(String(P.sd.s || '')) && ['binance', 'yahoo'].includes(P.sd.src) && (!P.sd.y || SYM.test(String(P.sd.y)));
+      P.sd = ok ? { s: P.sd.s, src: P.sd.src, y: P.sd.y || undefined, n: str(P.sd.n, 60), g: str(P.sd.g, 40) } : null;
+    }
+    P.d = (Array.isArray(P.d) ? P.d : []).slice(0, 200).filter((d) => d && typeof d === 'object' && JSON.stringify(d).length < 2000);
     if (P.sd && !symDef(P.sd.s)) await app.addSymbol(P.sd.src, P.sd.y || P.sd.s, P.sd.s, { n: P.sd.n, g: P.sd.g });
     if (!symDef(P.s)) throw new Error('sembol yok');
     const key = (d) => JSON.stringify(Object.keys(d).sort().map((k) => [k, typeof d[k] === 'number' ? +d[k].toPrecision(6) : d[k]]));
