@@ -1,5 +1,6 @@
 // POST /api/ai → yapay zekâ analist yorumu (Claude). Giriş gerekir; kullanıcı başına günlük kota Supabase'de tutulur.
 // Gövde: { sym, name, lang, facts: {...}, news: [{ title, s, re }] } — veriler tarayıcıda zaten hesaplanmış olanlardır.
+const guard = require('./_guard');
 const SB_URL = 'https://inaizgsiavqiadggeszx.supabase.co';
 const SB_KEY = 'sb_publishable_28t9XpY5ksn1B48kmjOsxg_EGWDeQoD';
 const MODEL = process.env.AI_MODEL || 'claude-haiku-5-5';
@@ -22,6 +23,7 @@ function readBody(req) {
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { methods: ['POST'], max: 20 })) return;
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST gerekli' });
   const key = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPI_API_KEY;

@@ -1,4 +1,5 @@
 // GET /api/quotes?s=THYAO.IS,GC=F,AAPL  →  son fiyat + önceki kapanış (en fazla 60 sembol)
+const guard = require('./_guard');
 const { chart, SYM_RE } = require('./_yahoo');
 
 async function pool(items, n, fn) {
@@ -7,6 +8,7 @@ async function pool(items, n, fn) {
 }
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['s'], max: 240 })) return;
   const list = [...new Set(String(req.query.s || '').split(',').map((x) => x.trim()).filter(Boolean))].slice(0, 60);
   if (!list.length || !list.every((x) => SYM_RE.test(x))) return res.status(400).json({ error: 'geçersiz sembol' });
   const out = new Array(list.length);

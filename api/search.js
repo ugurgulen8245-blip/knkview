@@ -1,8 +1,10 @@
 // GET /api/search?q=apple → Yahoo Finance sembol araması (tüm borsalar)
+const guard = require('./_guard');
 const SYM_Q = /^[\p{L}\p{N} .&'^=\-]{1,40}$/u;
 const TYPES = { EQUITY: 'Hisse', ETF: 'ETF', INDEX: 'Endeks', CURRENCY: 'Döviz', FUTURE: 'Vadeli', CRYPTOCURRENCY: 'Kripto', MUTUALFUND: 'Fon' };
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['q'], max: 90 })) return;
   const q = String(req.query.q || '').trim();
   if (!q || !SYM_Q.test(q)) return res.status(400).json({ error: 'geçersiz arama' });
   const hosts = ['https://query1.finance.yahoo.com', 'https://query2.finance.yahoo.com'];

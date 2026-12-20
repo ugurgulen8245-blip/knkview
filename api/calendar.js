@@ -1,4 +1,5 @@
 // GET /api/calendar → bu ve gelecek haftanın ekonomik takvimi (ForexFactory/Fair Economy akışı) + Türkiye'nin önemli verileri
+const guard = require('./_guard');
 const CUR = { USD: 'ABD', EUR: 'Euro Bölgesi', GBP: 'İngiltere', JPY: 'Japonya', CNY: 'Çin', CHF: 'İsviçre', CAD: 'Kanada', AUD: 'Avustralya', NZD: 'Yeni Zelanda', ALL: 'Küresel', TRY: 'Türkiye' };
 // Sık geçen başlıkların Türkçesi (eşleşmezse orijinal başlık kalır)
 const TR = [
@@ -47,6 +48,7 @@ async function ff(which) {
   return r.json();
 }
 module.exports = async (req, res) => {
+  if (!guard(req, res, { max: 30 })) return;
   let rows = [];
   try { rows = await ff('thisweek'); } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
   try { const nx = await ff('nextweek'); if (Array.isArray(nx)) rows = rows.concat(nx); } catch (_) { /* gelecek hafta yayımlanmadıysa geç */ }

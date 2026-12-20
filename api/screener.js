@@ -1,4 +1,5 @@
 // GET /api/screener?m=bist → BIST ana hisselerinin son ~6 aylık günlük mumları
+const guard = require('./_guard');
 const { chart } = require('./_yahoo');
 
 const BIST = ['AKBNK', 'ALARK', 'ARCLK', 'ASELS', 'ASTOR', 'BIMAS', 'BRSAN', 'CCOLA', 'DOAS', 'EKGYO', 'ENKAI', 'EREGL', 'FROTO', 'GARAN',
@@ -11,6 +12,7 @@ async function pool(items, n, fn) {
 }
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['m'], max: 20 })) return;
   if (String(req.query.m || '') !== 'bist') return res.status(400).json({ error: 'geçersiz pazar' });
   const rows = [];
   await pool(BIST, 8, async (s) => {

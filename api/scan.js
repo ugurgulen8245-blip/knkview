@@ -1,4 +1,5 @@
 // GET /api/scan?m=bist|ndx|dji|spx|sse|sectors|indices → her sembol için günlük ölçümler (RSI, hacim, para akışı, performans, teknik skor)
+const guard = require('./_guard');
 const { chart } = require('./_yahoo');
 const MARKETS = require('../data/markets.json');
 
@@ -16,6 +17,7 @@ async function pool(items, n, fn) {
 }
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['m'], max: 20 })) return;
   const m = String(req.query.m || '');
   const list = m === 'sectors' ? SECTORS : MARKETS[m];
   if (!list) return res.status(400).json({ error: 'geçersiz pazar' });

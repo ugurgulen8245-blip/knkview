@@ -1,4 +1,5 @@
 // GET /api/kap?days=2&s=THYAO  → KAP şirket bildirimleri (son N gün, isteğe bağlı hisse filtresi)
+const guard = require('./_guard');
 const H = {
   Origin: 'https://www.kap.org.tr', Referer: 'https://www.kap.org.tr/tr/bildirim-sorgu',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -11,6 +12,7 @@ function parseT(s) {
   const t = Date.parse(s); return isFinite(t) ? t : 0;
 }
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['days', 's'], max: 60 })) return;
   const days = Math.min(7, Math.max(1, parseInt(req.query.days, 10) || 2));
   const s = String(req.query.s || '').toUpperCase().replace(/[^A-Z0-9,]/g, '').slice(0, 200);
   const want = s ? new Set(s.split(',').filter(Boolean)) : null;

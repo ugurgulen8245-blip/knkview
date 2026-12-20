@@ -1,4 +1,5 @@
 // GET /api/news?q=Türk Hava Yolları&y=THYAO.IS → Google Haberler (TR) + Yahoo Finance haber başlıkları
+const guard = require('./_guard');
 const Q_RE = /^[\p{L}\p{M}\p{N} .&'^=\-|()]{1,80}$/u;
 const LANGS = ['tr', 'en', 'fr', 'hi', 'zh', 'ko'];
 const ent = (s) => s.replace(/<!\[CDATA\[(.*?)\]\]>/gs, '$1').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&apos;/g, "'").trim();
@@ -36,6 +37,7 @@ async function yahoo(y) {
 }
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['q', 'lang', 'y', 'cc'], max: 60 })) return;
   const q = String(req.query.q || '').trim(), y = String(req.query.y || '').trim(), lang = LANGS.includes(req.query.lang) ? req.query.lang : 'tr';
   const cc = String(req.query.cc || req.headers['x-vercel-ip-country'] || '').toUpperCase().slice(0, 2);
   if (!q || !Q_RE.test(q) || (y && !Q_RE.test(y))) return res.status(400).json({ error: 'geçersiz sorgu' });

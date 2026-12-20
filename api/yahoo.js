@@ -1,7 +1,9 @@
 // GET /api/yahoo?s=THYAO.IS&i=60m&r=1y  →  mum verisi
+const guard = require('./_guard');
 const { chart, SYM_RE, INTERVALS, RANGES } = require('./_yahoo');
 
 module.exports = async (req, res) => {
+  if (!guard(req, res, { params: ['s', 'i', 'r'], max: 300 })) return;
   const s = String(req.query.s || '');
   const i = String(req.query.i || '1d');
   const r = String(req.query.r || '1y');
